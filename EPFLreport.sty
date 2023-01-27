@@ -13,6 +13,8 @@
 \ProvidesPackage{EPFLreport}
 \usepackage[absolute]{textpos}
 \usepackage{graphicx}
+\usepackage{svg}
+\usepackage{minted}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[tracking=true,kerning=true,spacing=true]{microtype}
@@ -30,7 +32,7 @@
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
 \sloppy
-\usepackage[french,german,english]{babel}
+\usepackage[french,english]{babel}
 \usepackage{utopia}
 \usepackage{setspace} % slightly larger spacing
 \setstretch{1.1}
@@ -41,10 +43,12 @@
 \newif\if@epflbscthesis
 \newif\if@epflmscproject
 \newif\if@epflbscproject
+\newif\if@epflsmproject
 \DeclareOption{MScThesis}{\@epflmscthesistrue}
 \DeclareOption{BScThesis}{\@epflbscthesistrue}
 \DeclareOption{MScProject}{\@epflmscprojecttrue}
 \DeclareOption{BScProject}{\@epflbscprojecttrue}
+\DeclareOption{SmProject}{\@epflsmprojecttrue}
 
 \newif\if@lablogo
 \DeclareOption{lablogo}{\@lablogotrue}
@@ -63,6 +67,9 @@
 \fi
 \if@epflbscproject
   \renewcommand{\projectterm}{Bachelor Project Report}
+\fi
+\if@epflsmproject
+  \renewcommand{\projectterm}{Semester Project Report}
 \fi
 
 \def\@adviser{Thesis Advisor}
@@ -106,12 +113,13 @@
 \begingroup
 \thispagestyle{empty}
 \drop=0.1\txtheight
-\begin{textblock*}{4in}[0.3066,0.39](1.5in,0.85in)
-    \includegraphics[width=2.5in]{EPFLlogo}
+\begin{textblock*}{4in}[0.2066,0.39](1.5in,0.85in)
+    \includesvg{Logo_EPFL.svg}
+    %\includegraphics[width=2.5in]{EPFLlogo}
 \end{textblock*}
 \if@lablogo
 \begin{textblock*}{4in}[0.3066,0.39](5.7in,0.85in)
-    \includegraphics[width=3in]{LABlogo}
+    \includesvg[width=3in]{pavonis.svg}
 \end{textblock*}
 \fi
 \vspace*{\drop}
@@ -126,16 +134,16 @@ by \@author\par
 \flushleft
 {Approved by the Examining Committee:}\par
 \vspace{1.5\baselineskip}
-\@adviser\\
-Thesis Advisor \\[1\baselineskip]
+%\@adviser\\
+%Thesis Advisor \\[1\baselineskip]
 \@expert\\
 External Expert \\[1\baselineskip]
 \@supervisor\\
-Thesis Supervisor\par
+Project Supervisor\par
 \centering
-\vspace{1\baselineskip}
-EPFL IC IINFCOM HEXHIVE \\
-BC 160 (Bâtiment BC) \\
+\vspace{\drop}
+EPFL IC IINFCOM SENS \\
+BC 109 (Bâtiment BC) \\
 Station 14 \\
 CH-1015 Lausanne \\[\baselineskip]
 \today
@@ -146,17 +154,14 @@ CH-1015 Lausanne \\[\baselineskip]
 
 \def\@dedication{%
 \begin{raggedleft}
-    Follow the white rabbit...\\
-    --- The Matrix\\
+    Il linguaggio dell'esperienza è più autorevole di tutti i ragionamenti:\\i fatti possono distruggere i nostri raziocini, non viceversa.\\
+    --- Alessandro Volta\\
 \end{raggedleft}
 \vspace{4cm}
 \begin{center}
-    Dedicated to my pet bunny.
+    Dedicated to my grand mother Vanda Chabod,
 \end{center}
-The dedication is usually a short inspirational quote.
-
-Define your dedication in \texttt{\textbackslash{}dedication\{...\}}
-and show them with \texttt{\textbackslash{}makededication}.
+who sadly passed away during the drafting of this paper. I will always remember her for her passion for faraway lands. She has always believed in me and encouraged me to go ahead and never settle.
 }
 \newcommand{\dedication}[1]{
   \def\@dedication{#1}
